@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<title>ShopLedger architecture and order placement</title>
+<desc>Follow steps one through nine from the browser to the JSON store. Ticket colours identify invoice, history and Khata, and stock and cancellation code.</desc>
+<style>
+text{font:15px sans-serif;fill:#20354a}.title{font:bold 30px sans-serif}.head{font:bold 18px sans-serif}.tag{font:bold 13px sans-serif;letter-spacing:1px}.small{font:14px sans-serif}.box{fill:white;stroke:#bccbd8}.one{fill:#ffead2;stroke:#d38328}.two{fill:#eae6ff;stroke:#8970cf}.three{fill:#d9f5eb;stroke:#20937a}.wire{fill:none;stroke:#62788b;stroke-width:2;marker-end:url(#arrow)}.num{font:bold 16px sans-serif;fill:#145e9e}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#62788b" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="1200" height="800" fill="#f4f7fa"/>
+<text x="32" y="45" class="title">ShopLedger</text>
+<text x="33" y="71">Order placement  /  Follow 1–9 through the application</text>
+<g class="one"><rect x="554" y="27" width="145" height="35" rx="9"/></g>
+<rect class="two" x="712" y="27" width="217" height="35" rx="9"/>
+<rect class="three" x="942" y="27" width="226" height="35" rx="9"/>
+<text x="570" y="50">T1  •  Invoice</text><text x="727" y="50">T2  •  History and Khata</text><text x="957" y="50">T3  •  Stock and cancellation</text>
+<rect class="box" x="32" y="98" width="300" height="92" rx="10"/>
+<text class="head" x="50" y="126">Browser  /  public/</text>
+<text x="50" y="151">index.html  ·  js/app.js  ·  css/style.css</text>
+<text class="num" x="50" y="176">1   POST /api/orders</text>
+<path class="wire" d="M332 144H379"/>
+<rect class="box" x="380" y="98" width="440" height="92" rx="10"/>
+<text class="head" x="398" y="126">server.js  /  Express</text>
+<text class="num" x="398" y="151">2   bodyParser.json()  →  /api</text>
+<text x="398" y="176">GET /orders/:id/invoice  →  orders.get()  →  invoice.render()</text>
+<rect class="box" x="870" y="98" width="298" height="92" rx="10"/>
+<text class="head" x="888" y="126">config.js</text>
+<text x="888" y="151">Port, shop, admin key, inventory</text>
+<text x="888" y="176">HSN slabs, default rate, coupons</text>
+<path class="wire" d="M870 144H821"/>
+<path fill="none" stroke="#62788b" stroke-width="2" d="M600 190V218M165 218H1035"/>
+<path class="wire" d="M165 218V238"/><path class="wire" d="M455 218V238"/><path class="wire" d="M745 218V238"/><path class="wire" d="M1035 218V238"/>
+<rect class="box" x="32" y="239" width="266" height="88" rx="9"/>
+<rect class="box" x="322" y="239" width="266" height="88" rx="9"/>
+<rect class="two" x="612" y="239" width="266" height="88" rx="9"/>
+<rect class="box" x="902" y="239" width="266" height="88" rx="9"/>
+<text class="head" x="48" y="266">routes/products.js</text><text x="48" y="291">Catalog and coupons</text><text class="small" x="48" y="313">inventory · tax · coupons</text>
+<text class="head" x="338" y="266">routes/orders.js</text><text class="num" x="338" y="291">3   POST /orders</text><text class="small" x="338" y="313">Also list, get and cancel</text>
+<text class="head" x="628" y="266">routes/customers.js</text><text x="628" y="291">Khata accounts and payments</text><text class="small" x="628" y="313">ledger.recordSettlement()</text>
+<text class="head" x="918" y="266">routes/reports.js</text><text x="918" y="291">Dashboard, GST, export</text><text class="small" x="918" y="313">Cart preview → pricing</text>
+<path class="wire" d="M455 327V369"/>
+<text class="tag" x="32" y="358">lib/   •   ORDER PROCESSING</text>
+<rect class="box" x="32" y="370" width="1136" height="300" rx="12"/>
+<rect class="box" x="50" y="388" width="350" height="73" rx="8"/>
+<text class="head" x="65" y="414">lib/store.js</text><text class="num" x="65" y="443">4   read()  →  ensureStructure()</text>
+<rect class="three" x="425" y="388" width="350" height="73" rx="8"/>
+<text class="head" x="440" y="414">lib/inventory.js</text><text class="num" x="440" y="443">5   find()  →  check()  ·  8   reserve()</text>
+<rect class="box" x="800" y="388" width="350" height="73" rx="8"/>
+<text class="head" x="815" y="414">lib/pricing.js</text><text class="num" x="815" y="443">6   subtotal()  →  computeTotals()</text>
+<path class="wire" d="M400 425H424"/><path class="wire" d="M775 425H799"/>
+<rect class="two" x="50" y="480" width="350" height="73" rx="8"/>
+<text class="head" x="65" y="506">lib/dates.js</text><text x="65" y="534">today()  ·  normalizeDateKey()</text>
+<rect class="two" x="425" y="480" width="350" height="73" rx="8"/>
+<text class="head" x="440" y="506">lib/ledger.js</text><text class="num" x="440" y="534">7   Khata only  →  chargeOrderToKhata()</text>
+<rect class="box" x="800" y="480" width="350" height="73" rx="8"/>
+<text x="814" y="508">lib/coupons.js  ·  calculateDiscount()</text>
+<text x="814" y="534">lib/tax.js  ·  getRateForItem()</text>
+<path class="wire" d="M975 461V479"/><path class="wire" d="M800 517H776"/>
+<rect class="one" x="50" y="572" width="350" height="80" rx="8"/>
+<text class="head" x="65" y="601">lib/invoice.js</text><text x="65" y="630">render()  ·  computeInvoiceFigures()</text>
+<rect class="box" x="425" y="572" width="350" height="80" rx="8"/>
+<text class="head" x="440" y="597">lib/orders.js</text><text class="num" x="598" y="597">8   add()</text>
+<rect class="two" x="439" y="608" width="96" height="34" rx="6"/><rect class="three" x="545" y="608" width="216" height="34" rx="6"/>
+<text x="454" y="630">list()</text><text x="556" y="630">cancel() → inventory.release()</text>
+<path class="wire" d="M600 553V571"/>
+<rect class="box" x="800" y="572" width="350" height="80" rx="8"/>
+<text class="head" x="815" y="597">lib/reports.js</text><text x="815" y="620">getDashboardSummary()</text><text x="815" y="641">getGstReconciliation() → invoice</text>
+<path class="wire" d="M600 652V698"/>
+<rect x="32" y="699" width="1136" height="78" rx="10" fill="#16354e"/>
+<text x="52" y="730" style="fill:white;font:bold 18px sans-serif">9   lib/store.js  ·  appendAudit()  →  write()  →  data/db.json</text>
+<text x="52" y="756" style="fill:#daebf8">Orders, products, customers, settlements, audit log and ID counters</text>
+<text x="931" y="743" style="fill:white;font:bold 18px sans-serif">HTTP 201  ·  Order JSON</text>
+</svg>
